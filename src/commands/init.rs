@@ -8,7 +8,7 @@ const RELICTRA_LEVEL_END: &str = "<!-- relictra:level:end -->";
 
 pub fn init(agent: Agent, level: Option<Level>) -> io::Result<()>{
     let relictra_dir = directory::ensure_app_dir()?;
-    if !relictra_dir.is_dir() {
+    if !relictra_dir.is_dir() { // Check whether the main project catalogue for .relictra exists
         install::install()?;
     }
     
