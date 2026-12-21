@@ -1,5 +1,5 @@
 use std::{ fs, io, path };
-use crate::{ Agent, Level, dev, learn, directory, cursor };
+use crate::{ Agent, Level, dev, learn, directory, cursor, install };
 
 const RELICTRA_CORE_START: &str = "<!-- relictra:core:start -->";
 const RELICTRA_CORE_END: &str = "<!-- relictra:core:end -->";
@@ -7,6 +7,11 @@ const RELICTRA_LEVEL_START: &str = "<!-- relictra:level:start -->";
 const RELICTRA_LEVEL_END: &str = "<!-- relictra:level:end -->";
 
 pub fn init(agent: Agent, level: Option<Level>) -> io::Result<()>{
+    let relictra_dir = directory::ensure_app_dir()?;
+    if !relictra_dir.is_dir() {
+        install::install()?;
+    }
+    
     if let Agent::Claude = agent {
         let claude_md = path::PathBuf::from("CLAUDE.md");
         if !claude_md.is_file() {
