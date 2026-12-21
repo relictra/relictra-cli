@@ -8,7 +8,7 @@ pub fn dev_path() -> io::Result<path::PathBuf> {
     let dev_path = path::PathBuf::from(dir)
         .join("architecture")
         .join("ai")
-        .join("level-development.mdc");
+        .join("level-development.md");
     Ok(dev_path)
 }
 

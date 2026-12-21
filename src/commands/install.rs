@@ -9,7 +9,7 @@ pub fn install() -> io::Result<()>{
     let status = Command::new("git")
         .arg("clone")
         .arg("https://github.com/fr1ckss/relictra-architecture.git")
-        .arg(path::PathBuf::from(&dir).join("architecture"))
+        .arg(path::PathBuf::from(dir).join("architecture"))
         .status()?;
 
     if !status.success() {

@@ -1,3 +1,5 @@
+use std::io;
+
 use clap::{ Parser, Subcommand, ValueEnum };
 
 #[path = "commands/install.rs"]
@@ -12,6 +14,8 @@ mod learn;
 mod dev;
 #[path = "commands/directory.rs"]
 mod directory;
+#[path = "commands/update.rs"]
+mod update;
 
 #[derive(Parser)]
 #[command(name = "relictra", version, about)]
@@ -29,6 +33,7 @@ enum Commands {
         #[arg(long, value_enum)]
         level: Option<Level>
     },
+    Update,
 }
 
 #[derive(Clone, ValueEnum)]
@@ -44,15 +49,18 @@ enum Level {
     Dev,
 }
 
-fn main() {
+fn main() -> io::Result<()> {
     let cli = Cli::parse();
     match cli.commands {
         Commands::Install => {
-            let _ = install::install();
+            install::install()?;
         },
         Commands::Init { agent, level } => {
-            let _ = init::init(agent, level);
+            init::init(agent, level)?;
+        },
+        Commands::Update => {
+            update::update()?;
         }
-        
     }
+    Ok(())
 }
