@@ -36,7 +36,7 @@ enum Commands {
     Update,
 }
 
-#[derive(Clone, ValueEnum)]
+#[derive(Clone, ValueEnum, Debug)]
 enum Agent {
     Cursor,
     Codex,
@@ -54,12 +54,15 @@ fn main() -> io::Result<()> {
     match cli.commands {
         Commands::Install => {
             install::install()?;
+            println!("Установка архитектуры выполнена успешно.");
         },
         Commands::Init { agent, level } => {
-            init::init(agent, level)?;
+            init::init(&agent, level)?;
+            println!("Инициализация инструкций для {:?} прошла успешно.", agent);
         },
         Commands::Update => {
             update::update()?;
+            println!("Обновление архитектуры прошло успешно.");
         }
     }
     Ok(())
